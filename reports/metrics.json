@@ -1,0 +1,35 @@
+{
+  "assumptions": {
+    "offer_cost_eur": 50,
+    "success_rate": 0.3,
+    "value_months": 12
+  },
+  "cross_validation": {
+    "Logistic Regression": {
+      "cv_roc_auc": 0.847,
+      "cv_pr_auc": 0.6586
+    },
+    "Random Forest": {
+      "cv_roc_auc": 0.8449,
+      "cv_pr_auc": 0.6558
+    },
+    "XGBoost": {
+      "cv_roc_auc": 0.8454,
+      "cv_pr_auc": 0.6627
+    }
+  },
+  "test": {
+    "model": "Logistic Regression",
+    "threshold": 0.45,
+    "roc_auc": 0.8453,
+    "pr_auc": 0.6527,
+    "precision": 0.492,
+    "recall": 0.8262,
+    "customers_contacted": 628,
+    "churners_reached": 309,
+    "churners_missed": 65,
+    "campaign_profit_eur": 51953,
+    "profit_if_contacting_everyone_eur": 27524,
+    "n_test": 1409
+  }
+}
