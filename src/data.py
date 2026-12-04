@@ -1,22 +1,40 @@
 """Load and prepare the IBM Telco Customer Churn dataset."""
-from pathlib import Path
+
 import urllib.request
+from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "telco_churn.csv"
-SOURCE_URL = ("https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/"
-              "master/data/Telco-Customer-Churn.csv")
+SOURCE_URL = "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv"
 
 TARGET = "Churn"
 NUMERIC = ["tenure", "MonthlyCharges", "TotalCharges", "avg_monthly_spend", "n_services"]
 BINARY = ["SeniorCitizen", "is_male", "Partner", "Dependents", "PhoneService", "PaperlessBilling"]
-CATEGORICAL = ["MultipleLines", "InternetService", "OnlineSecurity", "OnlineBackup",
-               "DeviceProtection", "TechSupport", "StreamingTV", "StreamingMovies",
-               "Contract", "PaymentMethod", "tenure_group"]
-SERVICES = ["PhoneService", "MultipleLines", "OnlineSecurity", "OnlineBackup",
-            "DeviceProtection", "TechSupport", "StreamingTV", "StreamingMovies"]
+CATEGORICAL = [
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaymentMethod",
+    "tenure_group",
+]
+SERVICES = [
+    "PhoneService",
+    "MultipleLines",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+]
 
 
 def load_raw(path: Path = DATA_PATH) -> pd.DataFrame:
@@ -39,8 +57,9 @@ def prepare(df: pd.DataFrame) -> pd.DataFrame:
 
     df["avg_monthly_spend"] = df["TotalCharges"] / df["tenure"].clip(lower=1)
     df["n_services"] = sum((df[c] == "Yes") | (df[c] == 1) for c in SERVICES)
-    df["tenure_group"] = pd.cut(df["tenure"], bins=[-1, 6, 12, 24, 48, 72],
-                                labels=["00-06m", "07-12m", "13-24m", "25-48m", "49-72m"]).astype(str)
+    df["tenure_group"] = pd.cut(
+        df["tenure"], bins=[-1, 6, 12, 24, 48, 72], labels=["00-06m", "07-12m", "13-24m", "25-48m", "49-72m"]
+    ).astype(str)
     return df
 
 
